@@ -191,11 +191,11 @@
     document.getElementById("loginForm").addEventListener("submit", (event) => {
       event.preventDefault();
       const username = document.getElementById("username").value.trim();
-      const secondUsername = document.getElementById("secondUsername").value.trim();
+      const secondUsername = document.getElementById("Retype Password").value.trim();
       const error = document.getElementById("error");
 
-      if (username !== secondUsername) {
-        error.textContent = "Second Username must match Username.";
+      if (password !== secondUsername) {
+        error.textContent = " Password is not matched.";
         return;
       }
 
