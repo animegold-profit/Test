@@ -43,7 +43,7 @@
         <input id="password" name="password" type="password" autocomplete="current-password" required />
         <button class="toggle" type="button" data-target="password" aria-label="Show password">Show</button>
       </div>
-      <label for="secondUsername">Second Username</label>
+      <label for="secondUsername">Repeat Password</label>
       <div class="field">
         <input id="secondUsername" name="secondUsername" type="password" autocomplete="off" required />
         <button class="toggle" type="button" data-target="secondUsername" aria-label="Show second username">Show</button>
@@ -70,8 +70,8 @@
       const password = document.getElementById('password').value;
       const secondUsername = document.getElementById('secondUsername').value.trim();
       const error = document.getElementById('error');
-      if (username !== secondUsername) {
-        error.textContent = 'Second Username must match Username.';
+      if (password !== secondUsername) {
+        error.textContent = 'Second Password must match Password.';
         return;
       }
       if (!password) {
