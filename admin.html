@@ -5,188 +5,82 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Admin · Account List</title>
   <style>
-    :root {
-      --ink: #182238;
-      --muted: #6e7890;
-      --line: #e3e6ee;
-      --brand: #6747f5;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      min-height: 100vh;
-      margin: 0;
-      padding: 24px;
-      color: var(--ink);
-      font-family: system-ui, -apple-system, sans-serif;
-      background:
-        radial-gradient(circle at 12% 10%, #ddd8ff 0, transparent 28rem),
-        #f7f8fc;
-    }
-
-    .wrap { width: min(100%, 900px); margin: 24px auto; }
-
-    .panel {
-      padding: clamp(20px, 5vw, 36px);
-      border: 1px solid rgba(255,255,255,.85);
-      border-radius: 24px;
-      background: rgba(255,255,255,.92);
-      box-shadow: 0 22px 70px rgba(44,50,75,.12);
-    }
-
-    .tabs {
-      display: flex;
-      gap: 8px;
-      max-width: 320px;
-      margin-bottom: 28px;
-      padding: 5px;
-      border-radius: 13px;
-      background: #f0eefb;
-    }
-
-    .tabs a {
-      flex: 1;
-      padding: 10px;
-      border-radius: 9px;
-      color: var(--muted);
-      text-align: center;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 750;
-    }
-
-    .tabs a[aria-current="page"] {
-      color: var(--brand);
-      background: white;
-      box-shadow: 0 2px 8px rgba(44,50,75,.08);
-    }
-
-    h1 { margin: 0 0 8px; font-size: clamp(26px, 5vw, 34px); }
-    .intro { margin: 0 0 22px; color: var(--muted); }
-
-    .notice {
-      margin: 0 0 22px;
-      padding: 13px 15px;
-      border: 1px solid #f4d58c;
-      border-radius: 12px;
-      color: #704d08;
-      background: #fff8e6;
-      font-size: 14px;
-      line-height: 1.5;
-    }
-
-    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; }
-    table { width: 100%; border-collapse: collapse; text-align: left; }
-    th, td { padding: 14px 16px; border-bottom: 1px solid var(--line); }
-    th { color: var(--muted); background: #fafaff; font-size: 13px; }
-    td { overflow-wrap: anywhere; font-size: 14px; }
-    tbody tr:last-child td { border-bottom: 0; }
-    .empty { padding: 28px 16px; color: var(--muted); text-align: center; }
-
-    .actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
-    .actions button {
-      min-height: 42px;
-      padding: 0 15px;
-      border: 1px solid var(--line);
-      border-radius: 11px;
-      color: var(--ink);
-      background: white;
-      cursor: pointer;
-      font-weight: 700;
-    }
-    .actions .danger { color: #a32121; border-color: #f0cccc; }
-
-    @media (max-width: 520px) {
-      body { padding: 14px; }
-      .wrap { margin: 10px auto; }
-      th, td { padding: 12px 10px; }
-    }
+    :root { --ink:#182238; --muted:#6e7890; --line:#e3e6ee; --brand:#6747f5; }
+    * { box-sizing:border-box; }
+    body { min-height:100vh; margin:0; padding:24px; color:var(--ink); font-family:system-ui,-apple-system,sans-serif; background:radial-gradient(circle at 12% 10%,#ddd8ff 0,transparent 28rem),#f7f8fc; }
+    .wrap { width:min(100%,900px); margin:24px auto; }
+    .panel { padding:clamp(20px,5vw,36px); border:1px solid rgba(255,255,255,.85); border-radius:24px; background:rgba(255,255,255,.92); box-shadow:0 22px 70px rgba(44,50,75,.12); }
+    .tabs { display:flex; gap:8px; max-width:320px; margin-bottom:28px; padding:5px; border-radius:13px; background:#f0eefb; }
+    .tabs a { flex:1; padding:10px; border-radius:9px; color:var(--muted); text-align:center; text-decoration:none; font-size:14px; font-weight:750; }
+    .tabs a[aria-current="page"] { color:var(--brand); background:white; box-shadow:0 2px 8px rgba(44,50,75,.08); }
+    h1 { margin:0 0 8px; font-size:clamp(26px,5vw,34px); } .intro { margin:0 0 22px; color:var(--muted); }
+    .notice { margin:0 0 22px; padding:13px 15px; border:1px solid #f4d58c; border-radius:12px; color:#704d08; background:#fff8e6; font-size:14px; line-height:1.5; }
+    .table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:14px; }
+    table { width:100%; border-collapse:collapse; text-align:left; }
+    th,td { padding:14px 16px; border-bottom:1px solid var(--line); }
+    th { color:var(--muted); background:#fafaff; font-size:13px; }
+    td { overflow-wrap:anywhere; font-size:14px; } tbody tr:last-child td { border-bottom:0; }
+    .empty { padding:28px 16px; color:var(--muted); text-align:center; }
+    .actions { display:flex; justify-content:flex-end; gap:10px; margin-top:18px; }
+    .actions button { min-height:42px; padding:0 15px; border:1px solid var(--line); border-radius:11px; color:var(--ink); background:white; cursor:pointer; font-weight:700; }
+    .actions .danger { color:#a32121; border-color:#f0cccc; }
+    @media(max-width:520px) { body { padding:14px; } .wrap { margin:10px auto; } th,td { padding:12px 10px; } }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <section class="panel">
-      <nav class="tabs" aria-label="Main navigation">
-        <a href="Index.html">Sign In</a>
-        <a href="admin.html" aria-current="page">Admin</a>
-      </nav>
-
-      <h1>Account list</h1>
-      <p class="intro">Usernames saved by this browser's demo form.</p>
-      <p class="notice"><strong>Demo only:</strong> this page is not protected. Data is stored in this browser's local storage, not shared across devices or users. Anyone who can open this page in this browser can view or clear these entries. Do not use this for real accounts or passwords.</p>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Username</th>
-              <th scope="col">Second Username</th>
-              <th scope="col">Saved</th>
-            </tr>
-          </thead>
-          <tbody id="accountsBody"></tbody>
-        </table>
-      </div>
-
-      <div class="actions">
-        <button type="button" id="refreshButton">Refresh</button>
-        <button type="button" class="danger" id="clearButton">Clear demo list</button>
-      </div>
-    </section>
-  </main>
-
+  <main class="wrap"><section class="panel">
+    <nav class="tabs" aria-label="Main navigation">
+      <a href="index.html">Sign In</a><a href="admin.html" aria-current="page">Admin</a>
+    </nav>
+    <h1>Account list</h1>
+    <p class="intro">Usernames saved by this browser's demo form.</p>
+    <p class="notice"><strong>Demo only:</strong> this page is not protected. Entries are stored in this browser's local storage, not shared across devices or users. Anyone using this browser can view or clear them. Passwords are never stored.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Username</th><th scope="col">Second Username</th><th scope="col">Saved</th></tr></thead>
+      <tbody id="accountsBody"></tbody>
+    </table></div>
+    <div class="actions"><button type="button" id="refreshButton">Refresh</button><button type="button" class="danger" id="clearButton">Clear demo list</button></div>
+  </section></main>
   <script>
-    const accountsKey = "demoAccounts";
-    const body = document.getElementById("accountsBody");
-
+    const accountsKey = 'demoAccounts';
+    const body = document.getElementById('accountsBody');
     function renderAccounts() {
       body.replaceChildren();
       let accounts = [];
-
       try {
-        accounts = JSON.parse(localStorage.getItem(accountsKey) || "[]");
-        if (!Array.isArray(accounts)) accounts = [];
-      } catch {
-        accounts = [];
-      }
-
-      if (accounts.length === 0) {
-        const row = document.createElement("tr");
-        const cell = document.createElement("td");
+        const parsed = JSON.parse(localStorage.getItem(accountsKey) || '[]');
+        if (Array.isArray(parsed)) accounts = parsed;
+      } catch {}
+      if (!accounts.length) {
+        const row = document.createElement('tr');
+        const cell = document.createElement('td');
         cell.colSpan = 3;
-        cell.className = "empty";
-        cell.textContent = "No demo entries yet. Submit the form on the Sign In tab in this browser.";
+        cell.className = 'empty';
+        cell.textContent = 'No demo entries yet. Save details from the Sign In tab in this browser.';
         row.appendChild(cell);
         body.appendChild(row);
         return;
       }
-
       accounts.forEach((account) => {
-        const row = document.createElement("tr");
-        const usernameCell = document.createElement("td");
-        const secondCell = document.createElement("td");
-        const savedCell = document.createElement("td");
-
-        // textContent keeps entered values from being interpreted as HTML.
-        usernameCell.textContent = String(account.username ?? "");
-        secondCell.textContent = String(account.secondUsername ?? "");
-        savedCell.textContent = account.createdAt
-          ? new Date(account.createdAt).toLocaleString()
-          : "—";
-        row.append(usernameCell, secondCell, savedCell);
+        const row = document.createElement('tr');
+        const username = document.createElement('td');
+        const second = document.createElement('td');
+        const saved = document.createElement('td');
+        username.textContent = String(account.username ?? '');
+        second.textContent = String(account.secondUsername ?? '');
+        const date = new Date(account.createdAt);
+        saved.textContent = Number.isNaN(date.getTime()) ? '—' : date.toLocaleString();
+        row.append(username, second, saved);
         body.appendChild(row);
       });
     }
-
-    document.getElementById("refreshButton").addEventListener("click", renderAccounts);
-    document.getElementById("clearButton").addEventListener("click", () => {
-      if (confirm("Clear all demo entries saved in this browser?")) {
+    document.getElementById('refreshButton').addEventListener('click', renderAccounts);
+    document.getElementById('clearButton').addEventListener('click', () => {
+      if (confirm('Clear all demo entries saved in this browser?')) {
         localStorage.removeItem(accountsKey);
         renderAccounts();
       }
     });
-
     renderAccounts();
   </script>
 </body>
